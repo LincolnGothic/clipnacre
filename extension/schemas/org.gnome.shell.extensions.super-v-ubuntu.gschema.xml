@@ -7,7 +7,6 @@
     <key name="edit-after-screenshot" type="b"><default>true</default><summary>Open editor after ClipNacre screenshots</summary></key>
     <key name="export-folder" type="s"><default>''</default><summary>Last or preferred PNG export folder URI</summary></key>
     <key name="export-pattern" type="s"><default>'ClipNacre {date} {time}'</default><summary>PNG filename pattern with date, time and image dimensions</summary></key>
-    <key name="ocr-language" type="s"><default>'eng'</default><summary>Installed Tesseract language used for image text recognition</summary></key>
     <key name="history-enabled" type="b"><default>true</default><summary>Capture clipboard text and PNG or JPEG images</summary></key>
     <key name="history-limit" type="i"><range min="1" max="500"/><default>100</default><summary>Maximum unpinned entries</summary></key>
     <key name="remember-history" type="b"><default>true</default><summary>Keep history and emoji recents after logout</summary></key>

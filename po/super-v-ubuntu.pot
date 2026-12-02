@@ -48,6 +48,9 @@ msgstr ""
 msgid "Arrows"
 msgstr ""
 
+msgid "Automatic"
+msgstr ""
+
 msgid "Black and white"
 msgstr ""
 
@@ -91,6 +94,9 @@ msgid "Click or drag over the image to select text. Edit the result before copyi
 msgstr ""
 
 msgid "Click the image to move the text box. Press Enter to finish."
+msgstr ""
+
+msgid "ClipNacre"
 msgstr ""
 
 msgid "Clipboard"
@@ -332,9 +338,6 @@ msgstr ""
 msgid "OCR language"
 msgstr ""
 
-msgid "OCR runs locally. Install the corresponding Tesseract language packs."
-msgstr ""
-
 msgid "Objects"
 msgstr ""
 
@@ -440,7 +443,7 @@ msgstr ""
 msgid "Screenshot editor"
 msgstr ""
 
-msgid "Screenshot export and OCR"
+msgid "Screenshot export"
 msgstr ""
 
 msgid "Screenshot is too large. Select a smaller area."
@@ -496,9 +499,6 @@ msgid "Stored history could not be read. It has been removed."
 msgstr ""
 
 msgid "Stroke width / text size"
-msgstr ""
-
-msgid "ClipNacre"
 msgstr ""
 
 msgid "Surprised"

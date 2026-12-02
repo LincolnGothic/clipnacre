@@ -590,21 +590,18 @@ final class OCRService {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
-        let supported = try request.supportedRecognitionLanguages()
-        var languages: [String] = []
         if let language = language, !language.isEmpty {
+            let supported = try request.supportedRecognitionLanguages()
             guard supported.contains(language) else { throw NativeServiceError.unavailableLanguage }
-            languages.append(language)
-        } else {
-            for preferred in Locale.preferredLanguages {
-                if let match = supported.first(where: { $0 == preferred || $0.split(separator: "-").first == preferred.split(separator: "-").first }),
-                   !languages.contains(match) { languages.append(match) }
+            var languages = [language]
+            if let english = supported.first(where: { $0.hasPrefix("en") }), !language.hasPrefix("en") {
+                languages.append(english)
             }
+            request.recognitionLanguages = languages
+        } else {
+            // Vision chooses the model from the image in automatic mode.
+            request.automaticallyDetectsLanguage = true
         }
-        if let english = supported.first(where: { $0 == "en-US" }) ?? supported.first(where: { $0.hasPrefix("en") }),
-           !languages.contains(english) { languages.append(english) }
-        if !languages.isEmpty { request.recognitionLanguages = languages }
-        request.automaticallyDetectsLanguage = language == nil || language?.isEmpty == true
         try task.attach(request)
         // Vision performs recognition locally; no capture, permissions, network or cloud service.
         try VNImageRequestHandler(cgImage: image, orientation: orientation, options: [:]).perform([request])
@@ -657,6 +654,15 @@ final class OCRService {
     }
 
     static func selfTest() throws {
+        try checkAutomaticSample("CLIPNACRE 12345", font: "Helvetica", expected: "CLIPNACRE12345")
+        try checkAutomaticSample("这是一个中文文字识别测试", font: "PingFangSC-Regular", expected: "文字识别")
+        try checkAutomaticSample("這是一個中文文字辨識測試", font: "PingFangTC-Regular", expected: "文字辨識")
+        try checkAutomaticSample("日本語のテキストを読み取ります", font: "HiraginoSans-W3", expected: "テキスト")
+        try checkAutomaticSample("한국어 텍스트를 읽습니다", font: "AppleSDGothicNeo-Regular", expected: "한국어텍스트")
+        try checkAutomaticSample("HELLO 日本語のテキスト", font: "HiraginoSans-W3", expected: "HELLO日本語")
+    }
+
+    private static func checkAutomaticSample(_ sample: String, font: String, expected: String) throws {
         let width = 1000, height = 180
         guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                       bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
@@ -667,8 +673,8 @@ final class OCRService {
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         context.textMatrix = .identity
         context.textPosition = CGPoint(x: 36, y: 65)
-        let line = CTLineCreateWithAttributedString(NSAttributedString(string: "CLIPNACRE 12345", attributes: [
-            NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("Helvetica" as CFString, 56, nil),
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: sample, attributes: [
+            NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName(font as CFString, 56, nil),
             NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1)
         ]))
         CTLineDraw(line, context)
@@ -677,7 +683,7 @@ final class OCRService {
         let box = OCRTestResult()
         let task = OCRTask(completion: { _ in })
         DispatchQueue.global(qos: .userInitiated).async {
-            do { box.set(.success(try Self.perform(image: image, orientation: .up, language: "en-US", task: task))) }
+            do { box.set(.success(try Self.perform(image: image, orientation: .up, language: nil, task: task))) }
             catch { box.set(.failure(error)) }
             semaphore.signal()
         }
@@ -687,9 +693,12 @@ final class OCRService {
         }
         guard let result = box.get() else { throw NativeServiceError.selfTest }
         let words = try result.get()
-        let text = words.map { $0.text }.joined(separator: " ").uppercased()
-        guard text.contains("CLIPNACRE"), text.contains("12345"), !words.isEmpty,
-              words.allSatisfy({ normalized($0.rect) == $0.rect }) else { throw NativeServiceError.selfTest }
+        let text = words.map(\.text).joined().filter { !$0.isWhitespace }.uppercased()
+        guard text.contains(expected), words.allSatisfy({ normalized($0.rect) == $0.rect }) else {
+            // Only synthetic fixture content reaches the smoke test log.
+            print("Automatic OCR fixture \(sample) returned \(text)")
+            throw NativeServiceError.selfTest
+        }
     }
 }
 

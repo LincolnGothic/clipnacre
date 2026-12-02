@@ -9,7 +9,7 @@ import {format, languageOptions} from './core/localization.js';
 import {parsePasteOverrides, validateAppList} from './core/settings.js';
 import {gifPaths, MAX_GIF_FILES} from './core/gif.js';
 import {GifLibrary} from './gifs.js';
-import {DEFAULT_EXPORT_PATTERN, validateExportPattern, OCR_LANGUAGES} from './core/export.js';
+import {DEFAULT_EXPORT_PATTERN, validateExportPattern} from './core/export.js';
 
 export default class SuperVPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
@@ -101,7 +101,7 @@ export default class SuperVPreferences extends ExtensionPreferences {
             subtitle: _('Open the editor after screenshots taken through ClipNacre. Images in history can always be edited.')});
         settings.bind('edit-after-screenshot', editScreenshot, 'active', Gio.SettingsBindFlags.DEFAULT);
         integration.add(editScreenshot);
-        const exports = new Adw.PreferencesGroup({title: _('Screenshot export and OCR')});
+        const exports = new Adw.PreferencesGroup({title: _('Screenshot export')});
         page.add(exports);
         const folder = new Adw.ActionRow({title: _('Default save folder'),
             subtitle: settings.get_string('export-folder') || _('Choose a folder, or use the last saved location.')});
@@ -140,12 +140,6 @@ export default class SuperVPreferences extends ExtensionPreferences {
             folder.subtitle = _('Choose a folder, or use the last saved location.');
         });
         resetExport.add_suffix(reset); exports.add(resetExport);
-        const ocrLanguage = new Adw.ComboRow({title: _('OCR language'),
-            subtitle: _('OCR runs locally. Install the corresponding Tesseract language packs.'),
-            model: Gtk.StringList.new(OCR_LANGUAGES.map(option => option.label)),
-            selected: Math.max(0, OCR_LANGUAGES.findIndex(option => option.id === settings.get_string('ocr-language')))});
-        ocrLanguage.connect('notify::selected', () => settings.set_string('ocr-language', OCR_LANGUAGES[ocrLanguage.selected].id));
-        exports.add(ocrLanguage);
         const position = new Adw.ComboRow({title: _('Picker position'),
             subtitle: _('Opens near the last click in the focused app, with the mouse pointer as a fallback.'),
             model: Gtk.StringList.new([_('Near last click'), _('Center of screen')]),

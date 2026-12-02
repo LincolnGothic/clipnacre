@@ -17,6 +17,9 @@ test('OCR language selection only passes installed IDs and adds English for mixe
     assert.equal(ocrLanguageArgs('jpn', ['jpn']), 'jpn');
     assert.throws(() => ocrLanguageArgs('kor', ['eng']));
     assert.throws(() => ocrLanguageArgs('eng;rm', ['eng;rm']));
+    assert.equal(ocrLanguageArgs('auto', ['eng', 'jpn', 'osd', 'spa', 'script/Arabic', 'jpn', '../../bad', 'fra']),
+        'fra+spa+eng+jpn+script/Arabic');
+    assert.throws(() => ocrLanguageArgs('auto', ['osd', 'equ']));
 });
 test('screen pins have a count bound and released capacity can be reused', () => {
     const budget = new PinBudget();

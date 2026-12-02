@@ -47,6 +47,9 @@ msgstr "Flèche"
 msgid "Arrows"
 msgstr "Flèches"
 
+msgid "Automatic"
+msgstr "Automatique"
+
 msgid "Black and white"
 msgstr "Noir et blanc"
 
@@ -328,9 +331,6 @@ msgstr "Échec de l’OCR. Vérifiez les langues ou recadrez une zone plus petit
 msgid "OCR language"
 msgstr "Langue OCR"
 
-msgid "OCR runs locally. Install the corresponding Tesseract language packs."
-msgstr "L’OCR fonctionne localement. Installez les langues Tesseract correspondantes."
-
 msgid "Objects"
 msgstr "Objets"
 
@@ -433,8 +433,8 @@ msgstr "Capture d’écran"
 msgid "Screenshot editor"
 msgstr "Éditeur de captures"
 
-msgid "Screenshot export and OCR"
-msgstr "Exportation des captures et OCR"
+msgid "Screenshot export"
+msgstr "Exportation des captures"
 
 msgid "Screenshot is too large. Select a smaller area."
 msgstr "La capture est trop grande. Sélectionnez une zone plus petite."

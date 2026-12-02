@@ -7,12 +7,12 @@ or cloud service is required on your Mac.
 
 ## Download and install
 
-Open [release v0.2.0](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.0):
+Open [release v0.2.1](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.1):
 
 | Your Mac | Disk image | ZIP alternative |
 | --- | --- | --- |
-| Apple Silicon, including M1/M2/M3/M4 and later | `clipnacre_0.2.0_macos_arm64.dmg` | `clipnacre_0.2.0_macos_arm64.zip` |
-| Intel | `clipnacre_0.2.0_macos_x86_64.dmg` | `clipnacre_0.2.0_macos_x86_64.zip` |
+| Apple Silicon, including M1/M2/M3/M4 and later | `clipnacre_0.2.1_macos_arm64.dmg` | `clipnacre_0.2.1_macos_arm64.zip` |
+| Intel | `clipnacre_0.2.1_macos_x86_64.dmg` | `clipnacre_0.2.1_macos_x86_64.zip` |
 
 Choose Apple menu → About This Mac if you are unsure which processor you have.
 Open the disk image and drag **ClipNacre.app** to **Applications**, or unzip the
@@ -29,7 +29,7 @@ signing and notarization require the project owner's Apple signing credentials.
 Download `SHA256SUMS` beside the installer to check its SHA-256 value. For example:
 
 ```sh
-shasum -a 256 clipnacre_0.2.0_macos_arm64.dmg
+shasum -a 256 clipnacre_0.2.1_macos_arm64.dmg
 ```
 
 Compare the full value with that file's entry in `SHA256SUMS`.
@@ -90,8 +90,10 @@ Copy image, Save PNG and Pin image export flattened pixels. Closing discards
 unsaved edits. Mosaic replaces source pixels with opaque light gray/white tiles;
 check exported images before sharing. Original history images remain separate.
 
-Choose **Recognize text**, select an available Vision language, then click or drag
-over highlighted words. Review or edit the text panel and use **Copy text**.
+Choose **Recognize text** to start with Vision’s **Automatic** language detection.
+Available languages depend on the macOS version. For an image that needs a
+specific language, select it in the editor and run recognition again. Click or
+drag over highlighted words, then review or edit the text panel and use **Copy text**.
 Recognition runs on the Mac, can make mistakes, and is canceled when the editor
 closes. Runs are limited to 30 seconds, 64 KiB of text and 4,096 word/line boxes.
 Where Vision cannot supply separate word geometry, a whole-line box is shown.

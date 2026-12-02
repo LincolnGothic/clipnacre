@@ -246,7 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTa
 
     func makePicker() {
         window = PickerWindow(contentRect: NSRect(x: 0, y: 0, width: 740, height: 570), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        window.title = "ClipNacre \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.2.0")"
+        window.title = "ClipNacre \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.2.1")"
         window.contentView?.wantsLayer = true; window.contentView?.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
         window.minSize = NSSize(width: 560, height: 420); window.isReleasedWhenClosed = false; window.delegate = self
         window.onEscape = { [weak self] in self?.window.orderOut(nil) }

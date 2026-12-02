@@ -56,6 +56,9 @@ function rectangle(actor) {
 }
 
 export async function run() {
+    // These checks create their own clients. GNOME's unused performance helper
+    // can exit on its idle timer before the shell tries to shut it down.
+    await Scripting.disableHelperAutoExit();
     await Scripting.sleep(300);
     Main.overview.hide();
     // Shell changes its working directory at startup; resolve from this module.
@@ -196,7 +199,7 @@ export async function run() {
         check('unchanged clipboard panel becomes visible on every reopen', popup._panel.opacity === 255);
         popup._setTab('emoji');
         await Scripting.sleep(300);
-        check('loaded version is visible', popup._title.text === 'ClipNacre 0.2.0');
+        check('loaded version is visible', popup._title.text === 'ClipNacre 0.2.1');
         check('six equally sized emoji per row', popup._rows.length === 60 &&
             popup.list.get_first_child().get_n_children() === 6);
         const cells = popup._rows.slice(0, 7).map(rectangle);

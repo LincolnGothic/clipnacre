@@ -47,6 +47,9 @@ msgstr "화살표"
 msgid "Arrows"
 msgstr "화살표"
 
+msgid "Automatic"
+msgstr "자동"
+
 msgid "Black and white"
 msgstr "흑백 필터"
 
@@ -328,9 +331,6 @@ msgstr "OCR에 실패했습니다. 언어 팩을 확인하거나 더 작은 영�
 msgid "OCR language"
 msgstr "OCR 언어"
 
-msgid "OCR runs locally. Install the corresponding Tesseract language packs."
-msgstr "OCR은 로컬에서 실행됩니다. 해당 Tesseract 언어 팩을 설치하세요."
-
 msgid "Objects"
 msgstr "사물"
 
@@ -433,8 +433,8 @@ msgstr "스크린샷"
 msgid "Screenshot editor"
 msgstr "스크린샷 편집기"
 
-msgid "Screenshot export and OCR"
-msgstr "스크린샷 내보내기 및 OCR"
+msgid "Screenshot export"
+msgstr "스크린샷 내보내기"
 
 msgid "Screenshot is too large. Select a smaller area."
 msgstr "스크린샷이 너무 큽니다. 더 작은 영역을 선택하세요."
