@@ -56,6 +56,9 @@ function rectangle(actor) {
 }
 
 export async function run() {
+    // These checks create their own clients. GNOME's unused performance helper
+    // can exit on its idle timer before the shell tries to shut it down.
+    await Scripting.disableHelperAutoExit();
     await Scripting.sleep(300);
     Main.overview.hide();
     // Shell changes its working directory at startup; resolve from this module.
