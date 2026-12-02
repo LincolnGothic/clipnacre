@@ -4,7 +4,7 @@
 
 v0.2.0 añade **ClipNacre nativo para macOS**, con DMG/ZIP para Apple Silicon e Intel, historial, edición de capturas, imágenes flotantes y OCR local. Los nombres de descarga usan clipnacre; los identificadores internos y datos de Linux siguen siendo compatibles. La app Mac no está notarizada. Consulte la [guía de instalación y permisos de Mac](../macos.md).
 
-v0.1.14 añade reconocimiento visual de texto en capturas. Pulsa **Super+Shift+S** y abre **Copiar texto de la imagen** (**Ctrl+Shift+O**) en el editor. Haz clic en una palabra reconocida o arrastra sobre una región, revisa y edita el resultado y cópialo. **Seleccionar todo el texto** restaura el resultado completo. El OCR funciona localmente; el paquete incluye inglés. Para español, instala `tesseract-ocr-spa` y selecciónalo en el diálogo. Si está instalado, el inglés se combina con el idioma elegido para reconocer texto mixto. Después de actualizar, guarda tu trabajo, cierra la sesión y vuelve a entrar.
+v0.1.14 añade reconocimiento visual de texto en capturas. Pulsa **Super+Shift+S** y abre **Copiar texto de la imagen** (**Ctrl+Shift+O**) en el editor. Haz clic en una palabra reconocida o arrastra sobre una región, revisa y edita el resultado y cópialo. **Seleccionar todo el texto** restaura el resultado completo. Desde la versión 0.2.1, el OCR local reconoce automáticamente varios idiomas en la misma imagen. El instalador incluye inglés, chino simplificado y tradicional, japonés, coreano, español y francés. Después de actualizar, guarda tu trabajo, cierra la sesión y vuelve a entrar.
 
 ![OCR v0.1.14](../screenshots/ocr-v0.1.14.png)
 
@@ -14,7 +14,7 @@ v0.1.12 corrige el panel del portapapeles de Super+V que podía quedar invisible
 
 v0.1.9 muestra un cuadro de texto con cursor sobre la imagen al elegir «Texto». Haz clic en otro lugar para moverlo y pulsa Intro para terminar. «Mosaico claro» permite dibujar libremente y ajustar el grosor del pincel y el tamaño de los bloques; cubre los píxeles con cuadros opacos blancos y gris claro. «Blanco y negro» es un filtro independiente que puedes deshacer. Super+Mayús+S y el botón de cámara muestran una nueva cruz sin el marco anterior: arrastra y suelta para capturar; Escape cancela. La imagen va al portapapeles y al historial opcional; «Guardar imagen» elige el archivo. Impr Pant mantiene los controles habituales de GNOME.
 
-v0.1.8 añade imágenes fijadas en pantalla con movimiento, zoom y opacidad; marcadores numerados; anotaciones que puedes seleccionar, mover, redimensionar o eliminar; y OCR local. En el editor, usa «Fijar en pantalla» para referencias o «Copiar texto de la imagen» para elegir un idioma instalado, revisar y editar el resultado, y copiarlo. «Ajustes → Exportación de capturas y OCR» configura la carpeta, el nombre y el idioma OCR. El paquete incluye OCR en inglés; otros idiomas requieren los paquetes Tesseract correspondientes. Las imágenes fijadas en pantalla son distintas de los elementos fijados del historial y se cierran al bloquear, borrar o desactivar la extensión.
+v0.1.8 añade imágenes fijadas en pantalla con movimiento, zoom y opacidad; marcadores numerados; anotaciones que puedes seleccionar, mover, redimensionar o eliminar; y OCR local. En el editor, usa «Fijar en pantalla» para referencias o «Copiar texto de la imagen» para reconocer, revisar, editar y copiar el texto. «Ajustes → Exportación de capturas» configura la carpeta y el nombre del archivo. Las imágenes fijadas en pantalla son distintas de los elementos fijados del historial y se cierran al bloquear, borrar o desactivar la extensión.
 
 v0.1.6 guarda imágenes PNG/JPEG con miniaturas, fijación y pegado. El botón de cámara o Super+Shift+S abre las capturas de área, ventana o pantalla de GNOME. Puedes cambiar o desactivar el atajo en Ajustes. «Borrar el historial al apagar» mantiene el texto, las imágenes, los elementos fijados y los emojis recientes solo en memoria; también se borran al reiniciar, cerrar sesión o recargar la extensión. Al activarlo se elimina el historial guardado, pero no los archivos de captura de GNOME.
 
@@ -24,10 +24,10 @@ Ubuntu 24.04 / GNOME 46 · Ubuntu 26.04 / GNOME 50 · Debian 13 / GNOME 48 · Wa
 
 ## Primera instalación
 
-Descarga el [paquete v0.2.0](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_linux_all.deb) y abre un terminal en la carpeta que contiene el archivo:
+Descarga el [paquete v0.2.1](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_linux_all.deb) y abre un terminal en la carpeta que contiene el archivo:
 
 ```sh
-sudo apt install ./clipnacre_0.2.0_linux_all.deb
+sudo apt install ./clipnacre_0.2.1_linux_all.deb
 ```
 
 Después de instalar, **guarda tu trabajo, cierra la sesión y vuelve a entrar**. Ejecuta estos comandos como usuario normal, sin sudo. El primero asigna Super+M a las notificaciones para dejar Super+V disponible; reemplaza cualquier atajo de notificaciones personalizado.
@@ -38,11 +38,11 @@ gnome-extensions enable super-v-ubuntu@super-v-ubuntu.local
 gnome-extensions info super-v-ubuntu@super-v-ubuntu.local
 ```
 
-Pulsa **Super+V**; el título debe mostrar **ClipNacre 0.2.0**.
+Pulsa **Super+V**; el título debe mostrar **ClipNacre 0.2.1**.
 
-## Actualizar a v0.2.0
+## Actualizar a v0.2.1
 
-Descarga el paquete anterior y ejecuta el mismo comando apt desde su carpeta. Se instala sobre la versión anterior; no hace falta desinstalarla. Después, **guarda tu trabajo, cierra la sesión y vuelve a entrar**, y comprueba **ClipNacre 0.2.0** en el título de **Super+V**. Se conservan el idioma y los atajos, y se migra el historial de texto guardado, los elementos fijados y los emojis recientes. El historial configurado para borrarse al cerrar sesión se elimina según esa preferencia.
+Descarga el paquete anterior y ejecuta el mismo comando apt desde su carpeta. Se instala sobre la versión anterior; no hace falta desinstalarla. Después, **guarda tu trabajo, cierra la sesión y vuelve a entrar**, y comprueba **ClipNacre 0.2.1** en el título de **Super+V**. Se conservan el idioma y los atajos, y se migra el historial de texto guardado, los elementos fijados y los emojis recientes. El historial configurado para borrarse al cerrar sesión se elimina según esa preferencia.
 
 Comprueba el paquete instalado y la extensión cargada por GNOME como usuario normal:
 
@@ -51,9 +51,9 @@ dpkg-query -W super-v-ubuntu
 gnome-extensions info super-v-ubuntu@super-v-ubuntu.local
 ```
 
-Ambos deben indicar **0.2.0** (el número interno de la extensión es 18). Si solo el paquete es nuevo, cierra y vuelve a abrir la sesión. Para el paquete del sistema, Path debe ser `/usr/share/gnome-shell/extensions/super-v-ubuntu@super-v-ubuntu.local`. Si apunta a tu carpeta personal, guarda una copia de esa carpeta UUID y muévela fuera del directorio de extensiones; después vuelve a iniciar sesión. Si Super+V no responde, ejecuta el comando enable anterior; si abre notificaciones, revisa el comando de atajos de la primera instalación. Para abrir Ajustes directamente, usa `gnome-extensions prefs super-v-ubuntu@super-v-ubuntu.local`.
+Ambos deben indicar **0.2.1** (el número interno de la extensión es 19). Si solo el paquete es nuevo, cierra y vuelve a abrir la sesión. Para el paquete del sistema, Path debe ser `/usr/share/gnome-shell/extensions/super-v-ubuntu@super-v-ubuntu.local`. Si apunta a tu carpeta personal, guarda una copia de esa carpeta UUID y muévela fuera del directorio de extensiones; después vuelve a iniciar sesión. Si Super+V no responde, ejecuta el comando enable anterior; si abre notificaciones, revisa el comando de atajos de la primera instalación. Para abrir Ajustes directamente, usa `gnome-extensions prefs super-v-ubuntu@super-v-ubuntu.local`.
 
-## Guía de ajustes de v0.2.0
+## Guía de ajustes de v0.2.1
 
 Abre Super+V y pulsa el botón de engranaje de la cabecera para abrir Ajustes.
 

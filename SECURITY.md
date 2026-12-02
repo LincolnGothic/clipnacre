@@ -53,8 +53,8 @@ images enter stdin and bounded text/word geometry leaves stdout. No scratch imag
 service is used. Cancelling or closing the editor stops recognition; a run is
 limited to 30 seconds, 64 KiB recognized text, 512 KiB TSV output and 4,096 word
 highlights. Word coordinates must fit the edited image. OCR text reaches the clipboard only after
-an explicit Copy. Settings store a save-folder URI, filename pattern, and OCR
-language ID, but no image or recognized text. Independent exports and GNOME
+an explicit Copy. Settings store a save-folder URI and filename pattern.
+Language overrides apply to the current OCR dialog. Independent exports and GNOME
 screenshots retain the same erasure limitations described above.
 
 Password-manager MIME hints `x-kde-passwordManagerHint`,

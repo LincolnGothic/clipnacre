@@ -58,10 +58,6 @@ function verify(language) {
     settings.set_string('export-folder', 'file:///tmp'); findButton(resetRow).emit('clicked');
     if (settings.get_string('export-folder') || settings.get_string('export-pattern') !== 'ClipNacre {date} {time}')
         throw new Error('Export preferences did not reset');
-    const ocr = rows.find(row => row.title === _('OCR language'));
-    ocr.selected = 3;
-    if (settings.get_string('ocr-language') !== 'jpn') throw new Error('OCR language choice did not persist');
-    ocr.selected = 0;
     const clear = rows.find(row => row.title === _('Clear history on shutdown'));
     const remember = rows.find(row => row.title === _('Remember after logout'));
     const shortcut = rows.find(row => row.title === _('Screenshot shortcut (GTK accelerator syntax)'));

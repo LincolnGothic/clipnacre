@@ -17,15 +17,14 @@ GPL-3.0-or-later; Unicode data uses Unicode-3.0.
 [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) ·
 [한국어](docs/i18n/README.ko.md)
 
-**Current release: [v0.2.0](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.0)** ·
-[Download Linux installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_linux_all.deb) ·
+**Current release: [v0.2.1](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.1)** ·
+[Download Linux installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_linux_all.deb) ·
 [Mac installation](docs/macos.md) · [Linux installation](#install-the-debian-package) · [Upgrade](#upgrade-from-an-older-version) ·
 [Feature guide](#feature-guide) · [Screenshot OCR](#copy-text-from-an-image) · [Troubleshooting](#troubleshooting)
 
-**New in v0.2.0:** the native **ClipNacre for Mac** app is available for Apple Silicon
-and Intel, including screenshot editing and local Vision OCR. Public download filenames
-now use `clipnacre`, including the Linux installers. Existing Linux package and settings
-identifiers remain compatible for direct upgrades.
+**New in v0.2.1:** screenshot OCR starts in automatic multilingual mode on Linux
+and Mac. Linux installers include English, Simplified and Traditional Chinese,
+Japanese, Korean, Spanish and French OCR models.
 
 **Mac installation and permissions:** [read the Mac guide](docs/macos.md). Mac downloads
 are ad-hoc signed and **unnotarized**; Apple Developer ID credentials are not configured.
@@ -36,18 +35,18 @@ See [verification and limits](docs/verification-v0.2.0.md).
 
 | Platform | Downloads |
 | --- | --- |
-| macOS 13+ / Apple Silicon | [DMG](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_macos_arm64.dmg) · [ZIP](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_macos_arm64.zip) |
-| macOS 13+ / Intel | [DMG](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_macos_x86_64.dmg) · [ZIP](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_macos_x86_64.zip) |
-| Ubuntu 24.04 LTS / GNOME 46 | [Ubuntu 24.04 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_ubuntu24.04_all.deb) |
-| Ubuntu 26.04 LTS / GNOME 50 | [Ubuntu 26.04 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_ubuntu26.04_all.deb) |
-| Debian 13 / GNOME 48 | [Debian 13 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_debian13_all.deb) |
+| macOS 13+ / Apple Silicon | [DMG](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_macos_arm64.dmg) · [ZIP](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_macos_arm64.zip) |
+| macOS 13+ / Intel | [DMG](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_macos_x86_64.dmg) · [ZIP](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_macos_x86_64.zip) |
+| Ubuntu 24.04 LTS / GNOME 46 | [Ubuntu 24.04 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_ubuntu24.04_all.deb) |
+| Ubuntu 26.04 LTS / GNOME 50 | [Ubuntu 26.04 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_ubuntu26.04_all.deb) |
+| Debian 13 / GNOME 48 | [Debian 13 package](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_debian13_all.deb) |
 
 For Linux, choose your distribution's package. Each `.deb` is marked **Architecture: all**
 because the extension uses JavaScript, translations, and schemas; it has no compiled
 CPU-specific binary. The same installer works on **amd64 (x86-64)** and **arm64
 (AArch64)** and uses the distribution's native GJS, GTK, and Tesseract packages.
 CI builds and runs the native Wayland tests separately on all six distribution/CPU
-combinations. An [all-target installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_linux_all.deb)
+combinations. An [all-target installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_linux_all.deb)
 is also available; it allows GNOME 46, 48, or 50. Distribution installers restrict
 the GNOME dependency to their tested major version.
 
@@ -67,10 +66,9 @@ remains distinct from these automated checks. No Electron, background daemon, or
 4. Review and edit the result, then click **Copy text**. **Select all text**
    restores the complete recognition result.
 
-Recognition runs locally with Tesseract. English is included with the installer;
-install the corresponding packs for Chinese and other languages. Installed English
-is also used with your chosen language for mixed text. See the
-[OCR language setup and full guide](#copy-text-from-an-image).
+Recognition runs locally. **Automatic** uses the installed Tesseract language
+models together, including for mixed-language screenshots. See the
+[full OCR guide](#copy-text-from-an-image).
 
 ## Feature guide
 
@@ -86,8 +84,8 @@ Open **Super+V**, then click the gear button in the header to open Settings.
 | Pin an image above your apps | Open its editor and click **Pin to screen**. Drag the image or empty header space; use +/−, the wheel, opacity, or × to close. Escape closes a pin during a drag. New screenshots work while references stay pinned. |
 | Number steps in a screenshot | Choose **Numbered marker** and click the image; numbers advance automatically. |
 | Change an existing annotation | Choose **Select annotation**, drag to move, use the bottom-right handle to resize, or press Delete. |
-| Copy text from an image | Click **Copy text from image** in the editor, select an installed OCR language, click or drag over highlighted words, review the editable result, and copy it. **Select all text** restores the full result. |
-| Set screenshot export defaults | **Settings → Screenshot export and OCR** controls the folder, filename pattern, and preferred OCR language. |
+| Copy text from an image | Click **Copy text from image** in the editor, wait for automatic recognition, then click or drag over highlighted words, review the editable result, and copy it. **Select all text** restores the full result. |
+| Set screenshot export defaults | **Settings → Screenshot export** controls the folder and filename pattern. |
 | Choose whether the editor opens automatically | **Settings → Desktop integration → Edit after taking a screenshot** (on by default). |
 | Change the screenshot shortcut | **Settings → Desktop integration → Screenshot shortcut (GTK accelerator syntax)**. Enter a shortcut such as `<Super><Shift>s` and apply it; an empty field disables the shortcut. |
 | Clear history when the computer shuts down | Turn on **Settings → Clipboard history → Clear history on shutdown**. It is off by default and also clears on restart, logout, or extension reload. |
@@ -157,12 +155,12 @@ clipboard items and bundled emoji. Full desktop acceptance is tracked in
 
 Already using ClipNacre? Follow [Upgrade from an older version](#upgrade-from-an-older-version).
 
-Download [`clipnacre_0.2.0_linux_all.deb`](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_linux_all.deb)
-from [release v0.2.0](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.0),
+Download [`clipnacre_0.2.1_linux_all.deb`](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_linux_all.deb)
+from [release v0.2.1](https://github.com/LincolnGothic/clipnacre/releases/tag/v0.2.1),
 then open a terminal in the folder containing the downloaded file and run:
 
 ```sh
-sudo apt install ./clipnacre_0.2.0_linux_all.deb
+sudo apt install ./clipnacre_0.2.1_linux_all.deb
 ```
 
 **Save your work, log out, and log back in** so GNOME discovers the system
@@ -181,7 +179,7 @@ It replaces any custom notification shortcut. To restore GNOME's defaults,
 run `gsettings reset org.gnome.shell.keybindings toggle-message-tray` after
 disabling this extension.
 
-Press **Super+V**; the header should show **ClipNacre 0.2.0**. Capture begins after
+Press **Super+V**; the header should show **ClipNacre 0.2.1**. Capture begins after
 extension initialization, with a default
 100-entry limit and persistent history. Change preferences to pause capture,
 disable persistence or automatic paste, and choose another shortcut.
@@ -190,17 +188,17 @@ Enabling this extension grants it access to clipboard text and images; read
 
 ## Upgrade from an older version
 
-1. Download the [v0.2.0 installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.0/clipnacre_0.2.0_linux_all.deb).
+1. Download the [v0.2.1 installer](https://github.com/LincolnGothic/clipnacre/releases/download/v0.2.1/clipnacre_0.2.1_linux_all.deb).
 2. Open a terminal in the download's folder and run the command below. Installing
    it over the previous package upgrades ClipNacre; no uninstall is needed.
 
    ```sh
-   sudo apt install ./clipnacre_0.2.0_linux_all.deb
+   sudo apt install ./clipnacre_0.2.1_linux_all.deb
    ```
 
 3. **Save your work, log out, and log back in.** On Wayland, GNOME keeps the
    extension's previous code loaded until you start a new session.
-4. Press **Super+V** and check that the header shows **ClipNacre 0.2.0**. Your
+4. Press **Super+V** and check that the header shows **ClipNacre 0.2.1**. Your
    language and shortcut settings remain. Saved text history, pins, and emoji
    recents migrate; history configured to clear at logout is erased as requested.
 
@@ -212,8 +210,8 @@ dpkg-query -W super-v-ubuntu
 gnome-extensions info super-v-ubuntu@super-v-ubuntu.local
 ```
 
-The package should report **0.2.0**; the extension's **Version** should also
-report **0.2.0** (the internal extension number is 18). If the package is new but
+The package should report **0.2.1**; the extension's **Version** should also
+report **0.2.1** (the internal extension number is 19). If the package is new but
 GNOME still reports an old version, log out/in before reinstalling.
 
 The extension's **Path** should be
@@ -391,7 +389,7 @@ requires opening its image from history again.
 ## Copy text from an image
 
 Click the visible **Copy text from image** button in the editor (or press
-**Ctrl+Shift+O**). Tesseract recognizes the edited, cropped image locally and
+**Ctrl+Shift+O**). Tesseract automatically recognizes the edited, cropped image locally and
 highlights its words in a preview above the editable result.
 
 - Click a highlighted word or drag across a region to extract just those words,
@@ -401,8 +399,9 @@ highlights its words in a preview above the editable result.
   is copied. Empty or oversized results leave the clipboard unchanged.
 - Click **Select all text** to restore all recognized words. This replaces edits
   in the result field with the original recognition.
-- Choose an installed language and click **Recognize text** to run again. Close
-  the dialog to cancel a running recognition.
+- For an image that needs a specific language, choose one in the dialog and
+  click **Recognize text**. Each new image starts in **Automatic**. Close the
+  dialog to cancel a running recognition.
 
 Recognition can make mistakes; review the result before using it. Work is cancelled
 when the dialog/editor closes. Each run has a 30-second total timeout, a 64 KiB text
@@ -410,33 +409,16 @@ limit, a 512 KiB geometry-output limit and at most 4,096 word highlights. Image
 data passes through anonymous pipes without scratch images, accounts, network
 requests, or cloud services.
 
-English OCR is installed with the package. For Simplified Chinese, install:
-
-```sh
-sudo apt install tesseract-ocr-chi-sim
-```
-
-Choose **简体中文** in the OCR dialog and click **Recognize text**. For another
-language, install the corresponding package below; install only the packs you need.
-
-| Recognition language | Tesseract package |
-| --- | --- |
-| English | `tesseract-ocr-eng` (included) |
-| 简体中文 / Simplified Chinese | `tesseract-ocr-chi-sim` |
-| 繁體中文 / Traditional Chinese | `tesseract-ocr-chi-tra` |
-| 日本語 / Japanese | `tesseract-ocr-jpn` |
-| 한국어 / Korean | `tesseract-ocr-kor` |
-| Español / Spanish | `tesseract-ocr-spa` |
-| Français / French | `tesseract-ocr-fra` |
-
-Settings chooses the preferred OCR language; the OCR dialog lists packs actually
-installed and falls back to the first available pack if the preference is missing.
-English is included with another language when its pack is installed, so mixed
-text can be recognized. OCR language and interface language are separate choices.
+The Linux installer brings in English, Simplified Chinese, Traditional Chinese,
+Japanese, Korean, Spanish and French. Install additional `tesseract-ocr-<code>`
+packages to extend automatic recognition. For a per-user data set, the editor
+also accepts a complete Tesseract model directory at
+`${XDG_DATA_HOME:-$HOME/.local/share}/clipnacre/tessdata`. Include every model you
+want available when using this directory.
 
 ## Export preferences
 
-**Settings → Screenshot export and OCR → Default save folder** chooses a folder.
+**Settings → Screenshot export → Default save folder** chooses a folder.
 A successful save remembers its location. **Filename pattern** accepts `{date}`,
 `{time}`, `{width}`, and `{height}`; names end in `.png`. For example,
 `capture-{date}-{width}x{height}` becomes `capture-2026-10-03-640x140.png`.
@@ -520,7 +502,7 @@ sudo apt install build-essential debhelper libglib2.0-bin nodejs python3 gettext
     gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gdkpixbuf-2.0 lintian git gh
 make test
 make package
-lintian --fail-on error,warning ../super-v-ubuntu_0.2.0_all.deb
+lintian --fail-on error,warning ../super-v-ubuntu_0.2.1_all.deb
 ```
 
 No npm dependencies or runtime downloads are required. Debian's build invokes

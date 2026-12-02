@@ -8,7 +8,9 @@ const png = new Uint8Array(Buffer.from(JSON.parse(readFileSync('tests/fixtures/i
 async function fixture(outputs, times = [0, 0, 10000000]) {
     const calls = [];
     const {OcrEngine} = await loadModule('extension/ocr.js', {
-        'gi://GLib': {default: {find_program_in_path: () => '/usr/bin/tesseract', get_monotonic_time: () => times.shift()}},
+        'gi://GLib': {default: {find_program_in_path: () => '/usr/bin/tesseract', get_monotonic_time: () => times.shift(),
+            build_filenamev: parts => parts.join('/'), get_user_data_dir: () => '/home/user/.local/share',
+            file_test: () => false, FileTest: {IS_DIR: 1}}},
         './process.js': {runProcess: async (argv, input, options) => {
             calls.push({argv, input, options}); return new TextEncoder().encode(outputs.shift());
         }},
@@ -34,8 +36,8 @@ test('recognition with text does not retry or launch an expired fallback', async
     assert.equal(expired.calls.length, 1);
 });
 test('only installed language IDs reach the OCR executable', async () => {
-    const f = await fixture(['List of available languages (4):\neng\nosd\nchi_sim\n../../evil\n']);
-    assert.deepEqual(Array.from(await f.engine.languages(null)), ['eng', 'chi_sim']);
+    const f = await fixture(['List of available languages (6):\neng\nosd\nchi_sim\nscript/Arabic\nequ\n../../evil\n']);
+    assert.deepEqual(Array.from(await f.engine.languages(null)), ['eng', 'chi_sim', 'script/Arabic']);
     await assert.rejects(f.engine.recognize(png, '-l evil', ['-l evil'], null));
     assert.equal(f.calls.length, 1);
 });
@@ -79,7 +81,7 @@ test('detailed recognition retries header-only TSV within one deadline and mixes
     assert.equal(result.text, '你好');
     assert.equal(result.words.length, 1);
     assert.equal(f.calls.length, 2);
-    assert.ok(f.calls.every(call => call.argv.at(-1) === 'tsv' && call.argv.includes('chi_sim+eng')));
+    assert.ok(f.calls.every(call => call.argv.at(-1) === 'tessedit_create_tsv=1' && call.argv.includes('chi_sim+eng')));
     assert.equal(f.calls[1].options.timeoutMs, 20000);
     assert.equal(f.calls[0].options.outputLimit, MAX_OCR_TSV_BYTES);
     const empty = await fixture([header, header]);

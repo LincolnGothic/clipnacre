@@ -47,6 +47,9 @@ msgstr "矢印"
 msgid "Arrows"
 msgstr "矢印"
 
+msgid "Automatic"
+msgstr "自動"
+
 msgid "Black and white"
 msgstr "白黒フィルター"
 
@@ -328,9 +331,6 @@ msgstr "OCR に失敗しました。言語パックを確認するか、狭い�
 msgid "OCR language"
 msgstr "OCR 言語"
 
-msgid "OCR runs locally. Install the corresponding Tesseract language packs."
-msgstr "OCR はローカルで実行します。対応する Tesseract 言語パックをインストールしてください。"
-
 msgid "Objects"
 msgstr "物"
 
@@ -433,8 +433,8 @@ msgstr "スクリーンショット"
 msgid "Screenshot editor"
 msgstr "スクリーンショットエディター"
 
-msgid "Screenshot export and OCR"
-msgstr "スクリーンショットの書き出しと OCR"
+msgid "Screenshot export"
+msgstr "スクリーンショットの書き出し"
 
 msgid "Screenshot is too large. Select a smaller area."
 msgstr "スクリーンショットが大きすぎます。小さい範囲を選択してください。"

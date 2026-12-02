@@ -8,7 +8,7 @@ Rules-Requires-Root: no
 
 Package: super-v-ubuntu
 Architecture: all
-Depends: ${misc:Depends}, tesseract-ocr, tesseract-ocr-eng, gnome-shell (>= 46~), gnome-shell (<< 47~) | gnome-shell (>= 48~), gnome-shell (<< 49~) | gnome-shell (>= 50~), gnome-shell (<< 51~), gjs (>= 1.80), gir1.2-gtk-4.0, gir1.2-gdkpixbuf-2.0, gir1.2-adw-1 (>= 1.5)
+Depends: ${misc:Depends}, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-chi-sim, tesseract-ocr-chi-tra, tesseract-ocr-jpn, tesseract-ocr-kor, tesseract-ocr-spa, tesseract-ocr-fra, gnome-shell (>= 46~), gnome-shell (<< 47~) | gnome-shell (>= 48~), gnome-shell (<< 49~) | gnome-shell (>= 50~), gnome-shell (<< 51~), gjs (>= 1.80), gir1.2-gtk-4.0, gir1.2-gdkpixbuf-2.0, gir1.2-adw-1 (>= 1.5)
 Recommends: fonts-noto-color-emoji
 Description: multilingual clipboard and character picker for GNOME Shell
  ClipNacre adds a Windows-style Super+V shell popup with searchable

@@ -6,6 +6,12 @@ export const OCR_LANGUAGES = [
     {id: 'spa', label: 'Español'}, {id: 'fra', label: 'Français'}, {id: 'kor', label: '한국어'},
 ];
 export const MAX_OCR_TEXT_BYTES = 64 * 1024;
+export const OCR_AUTOMATIC = 'auto';
+const OCR_MODEL_ID = /^(?:script\/)?[a-zA-Z0-9_]{1,32}$/u;
+
+export function isOcrModel(id) {
+    return typeof id === 'string' && OCR_MODEL_ID.test(id) && !['osd', 'equ', OCR_AUTOMATIC].includes(id);
+}
 export function validateExportPattern(pattern) {
     if (typeof pattern !== 'string' || !pattern.trim() || pattern.length > 120 || /[\\/\r\n\0]/u.test(pattern) ||
         /[{}]/u.test(pattern.replace(/\{(date|time|width|height)\}/gu, '')))
@@ -22,7 +28,14 @@ export function exportFilename(pattern, {date, time, width, height}) {
         (_token, name) => String(values[name])).replace(/\.png$/iu, '') + '.png';
 }
 export function ocrLanguageArgs(language, installed) {
-    if (!/^[a-zA-Z0-9_]{1,32}$/u.test(language) || !installed.includes(language))
+    if (language === OCR_AUTOMATIC) {
+        const models = [...new Set(installed.filter(isOcrModel))];
+        // Give the bundled accented Latin models priority when Tesseract
+        // compares them with English. The other installed models participate too.
+        const preferred = ['fra', 'spa', 'eng'].filter(id => models.includes(id));
+        if (models.length) return [...preferred, ...models.filter(id => !preferred.includes(id))].join('+');
+    }
+    if (!isOcrModel(language) || !installed.includes(language))
         throw new Error('OCR language unavailable');
     return language !== 'eng' && installed.includes('eng') ? `${language}+eng` : language;
 }

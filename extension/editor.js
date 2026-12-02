@@ -11,7 +11,7 @@ import {format, N_} from './core/localization.js';
 import {EditorDocument, annotationBounds, imageTransform, imagePoint} from './core/editor.js';
 import {MAX_IMAGE_BYTES} from './core/image.js';
 import {decodeImage, drawDocument, exportPng} from './editor-render.js';
-import {DEFAULT_EXPORT_PATTERN, exportFilename, MAX_OCR_TEXT_BYTES, OCR_LANGUAGES} from './core/export.js';
+import {DEFAULT_EXPORT_PATTERN, exportFilename, MAX_OCR_TEXT_BYTES, OCR_AUTOMATIC, OCR_LANGUAGES} from './core/export.js';
 import {OcrEngine} from './ocr.js';
 import {OcrPreview} from './ocr-preview.js';
 import {writePipe} from './process.js';
@@ -544,8 +544,7 @@ export class ImageEditor {
             preview.setResult({words: []});
             status.label = _('Recognizing text…');
             try {
-                const selected = installed[language.selected];
-                this.settings.set_string('ocr-language', selected);
+                const selected = language.selected === 0 ? OCR_AUTOMATIC : installed[language.selected - 1];
                 const result = await this.ocr.recognizeDetailed(snapshot, selected, installed, cancel);
                 if (cancel.is_cancelled() || this.ocrDialog !== dialog) return;
                 preview.setResult(result);
@@ -575,9 +574,9 @@ export class ImageEditor {
             installed = await this.ocr.languages(this.ocrCancel);
             if (this.ocrDialog !== dialog || this.ocrCancel.is_cancelled()) return;
             if (!installed.length) { spinner.spinning = false; status.label = _('No OCR language packs are installed.'); return; }
-            language.model = Gtk.StringList.new(installed.map(id => OCR_LANGUAGES.find(option => option.id === id)?.label ?? id));
-            const choice = this.settings.get_string('ocr-language');
-            language.selected = Math.max(0, installed.indexOf(choice));
+            language.model = Gtk.StringList.new([_('Automatic'),
+                ...installed.map(id => OCR_LANGUAGES.find(option => option.id === id)?.label ?? id)]);
+            language.selected = 0;
             await recognize();
         } catch {
             if (this.ocrDialog === dialog) { spinner.spinning = false; status.label = _('Could not load OCR language packs.'); }

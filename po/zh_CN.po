@@ -47,6 +47,9 @@ msgstr "箭头"
 msgid "Arrows"
 msgstr "箭头"
 
+msgid "Automatic"
+msgstr "自动"
+
 msgid "Black and white"
 msgstr "黑白滤镜"
 
@@ -328,9 +331,6 @@ msgstr "OCR 失败。请检查语言包或裁剪较小的区域。"
 msgid "OCR language"
 msgstr "OCR 语言"
 
-msgid "OCR runs locally. Install the corresponding Tesseract language packs."
-msgstr "OCR 在本机运行。请安装相应的 Tesseract 语言包。"
-
 msgid "Objects"
 msgstr "物品"
 
@@ -433,8 +433,8 @@ msgstr "截图"
 msgid "Screenshot editor"
 msgstr "截图编辑器"
 
-msgid "Screenshot export and OCR"
-msgstr "截图导出和 OCR"
+msgid "Screenshot export"
+msgstr "截图导出"
 
 msgid "Screenshot is too large. Select a smaller area."
 msgstr "截图过大。请选择较小的区域。"

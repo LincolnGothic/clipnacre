@@ -212,6 +212,8 @@ GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
             ocrEditor.window.present();
             check((await ocrEditor.ocr.languages(null)).includes('eng'), 'English OCR pack is missing');
             await ocrEditor.recognizeText();
+            check(ocrEditor.ocrLanguage.selected === 0 &&
+                ocrEditor.ocrLanguage.model.get_string(0) === _('Automatic'), 'OCR did not start in automatic mode');
             check(ocrEditor.ocrCopy.sensitive, `Local OCR failed: ${ocrEditor.ocrStatus.label}`);
             ocrEditor.ocrCopy.emit('clicked');
             check(copiedText.includes('SUPER V LOCAL OCR'), 'OCR did not recognize and copy synthetic text');
@@ -266,9 +268,14 @@ GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
                 ['spa', 'Texto español', 'español'], ['fra', 'Texte français', 'français'],
             ]) {
                 if (!installed.includes(language)) continue;
-                const result = await ocrEditor.ocr.recognizeDetailed(ocrSample(text, language), language, installed, null);
+                const result = await ocrEditor.ocr.recognizeDetailed(ocrSample(text, language), 'auto', installed, null);
                 check(result.text.replace(/\s/gu, '').includes(expected), `${language}: synthetic recognition failed (${result.text})`);
                 check(result.words.length > 0, `${language}: synthetic word geometry is missing`);
+            }
+            if (installed.includes('jpn')) {
+                const mixed = ocrSample('HELLO 日本語 テキスト', 'jpn');
+                const result = await ocrEditor.ocr.recognizeDetailed(mixed, 'auto', installed, null);
+                check(result.text.includes('HELLO') && result.text.includes('日本語'), `Mixed OCR failed (${result.text})`);
             }
             ocrEditor.ocrDialog.close();
             check(!ocrEditor.ocrDialog && ocrEditor.ocrCancel.is_cancelled(), 'Closing OCR did not cancel work');

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-02
+
+- Start screenshot OCR in automatic mode, with a language override for individual images.
+- Install English, Simplified and Traditional Chinese, Japanese, Korean, Spanish, and French OCR models on Linux. Automatic mode also uses additional installed Tesseract models.
+- Use Vision’s automatic language detection on macOS without narrowing it to system language preferences.
+
 ## 0.2.0 — 2026-10-20
 
 - Add native Swift/AppKit macOS builds for Apple Silicon and Intel: clipboard history, character search, screenshots, image editing, floating pins and local Vision OCR.
